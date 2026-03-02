@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Test</title>
+  <link href="dist/output.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+ <nav class="bg-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <a href="#" class="text-2xl font-bold text-red-600">Ecomm</a>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex md:items-center space-x-6">
+        <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+        
+        <!-- Desktop Dropdown -->
+        <div class="relative group">
+          <button class="flex items-center text-gray-700 hover:text-blue-600 focus:outline-none">
+            Shop
+            <svg class="ml-1 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="absolute hidden group-hover:block bg-white shadow-lg mt-2 rounded-md min-w-[10rem] z-10">
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Electronics</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Clothing</a>
+            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Accessories</a>
+          </div>
+        </div>
+
+        <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
+        <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <div class="flex items-center md:hidden">
+        <button id="mobile-menu-button" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+   
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-1 bg-white">
+    <a href="#" class="block text-gray-700 hover:text-blue-600">Home</a>
+
+    <!-- Mobile Dropdown -->
+    <div>
+      <button class="w-full flex justify-between items-center text-gray-700 hover:text-blue-600 focus:outline-none" id="mobile-dropdown-button">
+        Shop
+        <svg class="ml-2 h-4 w-4 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="mobile-dropdown-menu" class="hidden pl-4 mt-1 space-y-1">
+        <a href="#" class="block text-gray-700 hover:text-blue-600">Electronics</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600">Clothing</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600">Accessories</a>
+      </div>
+    </div>
+
+    <a href="#" class="block text-gray-700 hover:text-blue-600">About</a>
+    <a href="#" class="block text-gray-700 hover:text-blue-600">Contact</a>
+  </div>
+</nav>
+
+  <!-- JS -->
+   <script>
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  mobileMenuButton.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // Mobile dropdown toggle
+  const dropdownButton = document.getElementById('mobile-dropdown-button');
+  const dropdownMenu = document.getElementById('mobile-dropdown-menu');
+  dropdownButton.addEventListener('click', () => {
+    dropdownMenu.classList.toggle('hidden');
+    dropdownButton.querySelector('svg').classList.toggle('rotate-180');
+  });
+</script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>
